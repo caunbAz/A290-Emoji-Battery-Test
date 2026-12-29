@@ -8,12 +8,13 @@ plugins {
     alias(libs.plugins.firebaseCrashlytics)
     id("kotlin-parcelize")
     alias(libs.plugins.serialization)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.tripletPlay)
 }
 
 android {
     namespace = "com.ag.sampleadsfirstflow"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.ag.sampleadsfirstflow"
@@ -68,6 +69,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        compose = true
         buildConfig = true
         resValues = true
     }
@@ -107,12 +109,17 @@ configurations.configureEach {
 
 dependencies {
     implementation(platform(libs.firebase.bom))
+    implementation(platform(libs.androidx.compose.bom))
 
     implementation(libs.androidx.activity)
+    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.process)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.app.update.ktx)
@@ -126,8 +133,10 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.koin.android)
     implementation(libs.koin.android.compat)
+    implementation(libs.koin.androidx.compose)
     implementation(libs.koin.core)
     implementation(libs.lottie)
+    implementation(libs.lottie.compose)
     implementation(libs.material)
 
     implementation(libs.sdp.android)

@@ -40,6 +40,9 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
 
     open fun loadAd() {}
 
+    /** Called on create and whenever focus changes; screens that keep the status bar visible override it. */
+    protected open fun applySystemBars() = window.hideSystemBar()
+
     /** Screens handling the connection themselves (splash, full-screen ads) override with false. */
     open val observeNoInternet: Boolean = true
 
@@ -57,7 +60,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
             insets
         }
         window.setFullScreen()
-        window.hideSystemBar()
+        applySystemBars()
         updateUI(savedInstanceState)
         loadAd()
         if (observeNoInternet) setupNoInternetDialog()
@@ -117,7 +120,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        window.hideSystemBar()
+        applySystemBars()
     }
 
     fun setViewInsets(view: View, isDisplayCutout: Boolean = false) {

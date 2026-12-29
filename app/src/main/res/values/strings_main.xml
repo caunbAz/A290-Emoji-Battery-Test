@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_title">Emoji Battery</string>
+    <string name="accessibility_service_description">Used to detect and align system UI elements, such as the status bar, for custom battery and status bar features.</string>
+    <string name="accessibility_service_summary">Show custom emoji battery and status bar on your screen</string>
+
+    <string name="apply">Apply</string>
+    <string name="leave">Leave</string>
+    <string name="agree">Agree</string>
+    <string name="exit">Exit</string>
+    <string name="cancel">Cancel</string>
+    <string name="none">None</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="settings">Settings</string>
+    <string name="percent_format">%1$s%%</string>
+    <string name="size_dp_format">%1$d dp</string>
+    <string name="empty_list">No items available. Please check your connection and try again.</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_explore">Explore</string>
+    <string name="tab_gestures">Gestures</string>
+
+    <!-- Home -->
+    <string name="power_title_on">Emoji battery</string>
+    <string name="power_message_on">Status bar is on</string>
+    <string name="power_title_off">Status bar</string>
+    <string name="power_message_off">Off</string>
+    <string name="emoji_battery_is_on">Emoji battery is on</string>
+    <string name="coach_mark_message">Tap here to turn on your emoji battery</string>
+    <string name="section_quick_customize">Quick customize</string>
+    <string name="section_just_for_fun">Just for fun</string>
+    <string name="section_status_bar_parts">Status bar parts</string>
+    <string name="shortcut_status_bar">Status Bar</string>
+    <string name="shortcut_troll_message">Show a fake battery percentage</string>
+
+    <!-- Status bar parts -->
+    <string name="stickers">Stickers</string>
+    <string name="animation">Animation</string>
+    <string name="themes">Themes</string>
+    <string name="troll_battery">Troll battery</string>
+    <string name="part_notch">Notch</string>
+    <string name="part_battery">Battery</string>
+    <string name="part_emoji">Emoji</string>
+    <string name="part_airplane">Airplane</string>
+    <string name="part_ringer">Ringer</string>
+    <string name="part_date_time">Date &amp; time</string>
+    <string name="part_hotspot">Hotspot</string>
+    <string name="part_wifi">Wi-Fi</string>
+    <string name="part_signal">Signal</string>
+    <string name="part_data">Data</string>
+    <string name="part_charge">Charge</string>
+    <string name="part_emotion">Emotion</string>
+
+    <!-- Categories -->
+    <string name="category_trending">Trending</string>
+    <string name="category_animal">Animal</string>
+    <string name="category_funny">Funny</string>
+    <string name="category_love">Love</string>
+    <string name="category_cool">Cool</string>
+    <string name="category_characters">Characters</string>
+    <string name="category_holidays">Holidays</string>
+    <string name="category_cartoon">Cartoon</string>
+    <string name="category_flower">Flower</string>
+    <string name="category_christmas">Christmas</string>
+
+    <!-- Editors -->
+    <string name="custom">Custom</string>
+    <string name="tab_theme">Theme</string>
+    <string name="shown_in_status_bar">Shown in status bar</string>
+    <string name="hidden_in_status_bar">Hidden in status bar</string>
+    <string name="percentage_size">Percentage size</string>
+    <string name="battery_style">Battery style</string>
+    <string name="emoji_size">Emoji size</string>
+    <string name="emoji_style">Emoji style</string>
+    <string name="default_theme">Default</string>
+    <string name="status_bar_height">Status bar height</string>
+    <string name="left_margin">Left margin</string>
+    <string name="right_margin">Right margin</string>
+    <string name="color_ratio">Color ratio</string>
+    <string name="icon_size">Icon size</string>
+    <string name="icon_color">Icon color</string>
+    <string name="show_date">Show date</string>
+    <string name="show_date_message">Next to the time</string>
+    <string name="date_template">Date template</string>
+    <string name="show_emotion">Show emotion</string>
+    <string name="show_emotion_message">Next to the time</string>
+    <string name="emotion_style">Emotion style</string>
+    <string name="data_type">Data type</string>
+    <string name="charge_style">Charge style</string>
+    <string name="notch_style">Notch style</string>
+    <string name="add_stickers">Add stickers</string>
+    <string name="sticker_count_format">%1$d/%2$d</string>
+    <string name="sticker_hint">Tap a sticker below to add it</string>
+    <string name="sticker_limit_message">You can add up to %1$d stickers</string>
+    <string name="delete_sticker">Delete sticker</string>
+    <string name="resize_sticker">Resize sticker</string>
+    <string name="enable_animation">Enable animation</string>
+    <string name="enable_animation_message">Emoji moves on status bar</string>
+    <string name="animation_size">Animation size</string>
+    <string name="animation_style">Animation style</string>
+    <string name="troll_mode">Troll mode</string>
+    <string name="troll_mode_message">Fake percent for fun</string>
+    <string name="troll_description">Show a fake battery percent on your status bar. Only for fun, your real battery is not changed.</string>
+    <string name="fake_percent">Fake percent</string>
+    <string name="applied_to_status_bar">Applied to your status bar</string>
+    <string name="saved_but_hidden">Saved. Turn on the switch to show it</string>
+    <string name="stickers_applied">Stickers applied</string>
+    <string name="troll_mode_is_on">Troll mode is on</string>
+
+    <!-- Gestures -->
+    <string name="enable_gestures">Enable gestures</string>
+    <string name="enable_gestures_message">Tap or swipe status bar</string>
+    <string name="haptic_feedback">Haptic feedback</string>
+    <string name="haptic_feedback_message">Vibrate on gesture</string>
+    <string name="gesture_single_tap">Single tap</string>
+    <string name="gesture_swipe_down">Swipe down</string>
+    <string name="gesture_swipe_right_to_left">Swipe right to left</string>
+    <string name="gesture_swipe_left_to_right">Swipe left to right</string>
+    <string name="gesture_tap_and_hold">Tap and hold</string>
+    <string name="action_open_app">Open app</string>
+    <string name="action_back">Back</string>
+    <string name="action_home">Home</string>
+    <string name="action_recent_apps">Recent apps</string>
+    <string name="action_notifications">Notifications</string>
+    <string name="action_control_center">Control center</string>
+    <string name="action_power_menu">Power menu</string>
+    <string name="action_lock_screen">Lock screen</string>
+    <string name="action_screenshot">Screenshot</string>
+
+    <!-- Dialogs -->
+    <string name="leave_title">Leave without applying?</string>
+    <string name="leave_message">Your changes are not applied yet. Apply them to your status bar first?</string>
+    <string name="permission_title">Accessibility Permission</string>
+    <string name="permission_message">This app requires Accessibility Service permission to enable custom battery and status bar features.\n\nThe Accessibility Service is used to:\n• Detect and align system UI elements (such as the status bar)</string>
+    <string name="permission_terms">I have read and agree terms of service</string>
+    <string name="exit_message">Do you want to exit the app?</string>
+    <string name="notification_message">Allow %1$s to send you notifications</string>
+
+    <!-- Setup guide -->
+    <string name="guide_title">How to turn on</string>
+    <string name="guide_step_1_title">Open Accessibility</string>
+    <string name="guide_step_1_message">Tap Open settings below, then choose Installed apps.</string>
+    <string name="guide_step_2_title">Find Emoji Battery</string>
+    <string name="guide_step_2_message">Tap Emoji Battery in the Installed apps list.</string>
+    <string name="guide_step_3_title">Turn it on</string>
+    <string name="guide_step_3_message">Switch it on and tap Allow. Then come back here</string>
+    <string name="guide_privacy_note">Emoji Battery only uses this to draw on your status bar.</string>
+    <string name="open_settings">Open settings</string>
+
+    <!-- Rating -->
+    <string name="rate_us">Rate us</string>
+    <string name="rate_on_google_play">Rate on Google Play</string>
+    <string name="rate_best">The best we can get :)</string>
+    <string name="rate_star_format">%1$d stars</string>
+    <string name="rate_title_0">Thank you for using the app!</string>
+    <string name="rate_message_0">We would appreciate your review!</string>
+    <string name="rate_title_1">Oh No!</string>
+    <string name="rate_message_1">We want to know what made you unsatisfied.</string>
+    <string name="rate_title_3">Oh, unfortunately!</string>
+    <string name="rate_message_3">We look forward to receiving your feedback to improve.</string>
+    <string name="rate_title_4">Thank you!</string>
+    <string name="rate_message_4">We will do our best to provide an even better experience.</string>
+    <string name="rate_title_5">Wow, great!</string>
+    <string name="rate_message_5">Your satisfaction is our greatest motivation!</string>
+    <string name="feedback_subject">Feedback for Emoji Battery</string>
+
+    <!-- Settings -->
+    <string name="rate_app">Rate app</string>
+    <string name="share_app">Share app</string>
+    <string name="share_app_message">Check out this app: %1$s</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="terms_of_service">Terms of service</string>
+
+    <!-- Fill in before release: while blank, the matching row does nothing. -->
+    <string name="url_privacy_policy" translatable="false" />
+    <string name="url_term_of_service" translatable="false" />
+    <string name="email_feedback" translatable="false" />
+    <string name="url_play_store" translatable="false">https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="uri_play_store" translatable="false">market://details?id=%1$s</string>
+</resources>

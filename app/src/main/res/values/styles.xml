@@ -24,4 +24,11 @@
         <item name="android:windowTranslucentStatus">false</item>
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
+    <!-- Chữ trên status bar giả (vẽ bằng accessibility overlay). -->
+    <style name="App.StatusBarOverlay" parent="">
+        <item name="android:fontFamily">@font/roboto_700</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+    </style>
 </resources>
