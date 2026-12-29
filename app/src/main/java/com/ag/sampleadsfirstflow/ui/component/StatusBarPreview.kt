@@ -60,8 +60,8 @@ import com.ag.sampleadsfirstflow.utils.image.TrimmedIcons
 import org.koin.compose.koinInject
 import java.util.Date
 
-private const val PREVIEW_TIME = "09:41"
-private const val PREVIEW_PERCENT = 85
+internal const val PREVIEW_TIME = "09:41"
+internal const val PREVIEW_PERCENT = 85
 private const val MEASURE_SP = 100
 private val GAP = 4.dp
 

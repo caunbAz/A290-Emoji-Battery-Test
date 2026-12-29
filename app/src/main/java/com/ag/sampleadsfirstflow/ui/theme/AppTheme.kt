@@ -19,9 +19,9 @@ object AppColors {
     val PrimaryStrong = Color(0xFF006F46)
     val PrimarySoft = Color(0xFFDDF8EE)
     val Selected = Color(0xFFCCF6DA)
-    val Indicator = Color(0xFF0AA865)
     val Text = Color(0xFF142F30)
     val TextSecondary = Color(0xFF53696B)
+    val Scrim = Text.copy(alpha = 0.52f)
     val Card = Color(0xFFF2F6F5)
     val Tile = Color(0xFFF5F7F7)
     val TileNone = Color(0xFFEFF8F3)
@@ -42,7 +42,7 @@ object AppColors {
 
     /** Nền thẻ ở Explore, xoay vòng theo vị trí. */
     val ExploreTints = listOf(
-        Color(0xFFF2F5FF), Color(0xFFEAF9F3), Color(0xFFFFF5DF), Color(0xFFFCEFF4), Color(0xFFF3EFFF), Color(0xFFEFF7FD),
+        Color(0xFFF2F5FF), Color(0xFFEAF9F3), Color(0xFFFFF5DF), Color(0xFFFCEFF4), Color(0xFFF4F0FF), Color(0xFFEFF7FC),
     )
 
     val PowerGradient = Brush.verticalGradient(listOf(Color(0xFFF3FFF9), Color(0xFFBDF6E3)))
@@ -51,7 +51,7 @@ object AppColors {
     val StickersGradient = Brush.verticalGradient(listOf(Color(0xFFFFF8EC), Color(0xFFFFEBC8)))
     val AnimationGradient = Brush.verticalGradient(listOf(Color(0xFFF1F9FF), Color(0xFFD9EFFF)))
     val ThemesGradient = Brush.verticalGradient(listOf(Color(0xFFF9F5FF), Color(0xFFEBE1FF)))
-    val ScreenTop = Color(0xFFD9FAEC)
+    val ScreenTop = Color(0xFFDEFAF0)
 }
 
 val Roboto = FontFamily(

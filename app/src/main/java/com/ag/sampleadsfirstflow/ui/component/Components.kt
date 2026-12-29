@@ -43,7 +43,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -61,6 +60,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -91,7 +91,7 @@ fun Modifier.safeClick(enabled: Boolean = true, role: Role = Role.Button, onClic
 @Composable
 fun ScreenBackground(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Box(modifier.fillMaxSize().background(Color.White)) {
-        Box(Modifier.fillMaxWidth().height(220.dp).background(Brush.verticalGradient(listOf(AppColors.ScreenTop, Color.White))))
+        Box(Modifier.fillMaxWidth().height(260.dp).background(Brush.verticalGradient(listOf(AppColors.ScreenTop, Color.White))))
         Column(Modifier.fillMaxSize().padding(top = LocalTopInset.current), content = content)
     }
 }
@@ -104,7 +104,7 @@ fun BrandHeader(title: String, onSettings: () -> Unit) {
     }
 }
 
-/** Header màn con; [onApply] null thì không có nút Apply. */
+/** Header màn con; [onApply] null thì là màn chỉ xem: không có nút Apply, tiêu đề nhỏ hơn. */
 @Composable
 fun EditorHeader(title: String, onBack: () -> Unit, onApply: (() -> Unit)? = null) {
     Row(Modifier.fillMaxWidth().height(64.dp).padding(start = 4.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -112,7 +112,7 @@ fun EditorHeader(title: String, onBack: () -> Unit, onApply: (() -> Unit)? = nul
         Text(
             title,
             Modifier.weight(1f),
-            style = appText(20, FontWeight.ExtraBold, 28),
+            style = if (onApply != null) appText(20, FontWeight.ExtraBold, 28) else appText(18, FontWeight.Bold, 28),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -184,19 +184,28 @@ private fun RowSwitch(checked: Boolean) {
 
 /** Thẻ bật / tắt ở đầu màn; bấm chỗ nào trên thẻ cũng đổi. */
 @Composable
-fun PowerCard(title: String, message: String, checked: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, switchModifier: Modifier = Modifier) {
+fun PowerCard(
+    title: String,
+    message: String,
+    checked: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+    switchModifier: Modifier = Modifier,
+    @DrawableRes image: Int = R.drawable.img_pip,
+    background: Brush = AppColors.PowerGradient,
+) {
     val shape = RoundedCornerShape(20.dp)
     Row(
         modifier
             .fillMaxWidth()
             .height(88.dp)
             .clip(shape)
-            .then(if (checked) Modifier.background(AppColors.PowerGradient) else Modifier)
+            .background(background)
             .toggleable(checked, role = Role.Switch) { onToggle() }
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(painterResource(R.drawable.img_pip), null, Modifier.size(80.dp).alpha(if (checked) 1f else 0.6f))
+        Image(painterResource(image), null, Modifier.size(80.dp))
         Column(Modifier.weight(1f).padding(start = 8.dp, end = 8.dp)) {
             Text(title, style = appText(16, FontWeight.ExtraBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(message, style = appText(12, FontWeight.SemiBold), maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -243,8 +252,8 @@ fun SectionTitle(text: String) {
 }
 
 @Composable
-fun FieldLabel(text: String, modifier: Modifier = Modifier) =
-    Text(text, modifier, style = appText(14, FontWeight.Medium, 20, AppColors.TextSecondary))
+fun FieldLabel(text: String, modifier: Modifier = Modifier, align: TextAlign? = null) =
+    Text(text, modifier, style = appText(14, FontWeight.Medium, 20, AppColors.TextSecondary), textAlign = align)
 
 /** Slider bước 1; [range] rỗng hoặc một giá trị thì thumb đứng yên. */
 @Composable
@@ -289,7 +298,7 @@ fun SliderRow(label: String, value: Int, valueText: String, range: IntRange, onC
             val thumbStart = (maxWidth - THUMB) * fraction
             Box(Modifier.fillMaxWidth().height(8.dp).background(AppColors.Border, CircleShape))
             Box(Modifier.width(thumbStart + THUMB / 2).height(8.dp).background(AppColors.Primary, CircleShape))
-            Box(Modifier.offset(x = thumbStart).size(THUMB).background(Color.White, CircleShape).border(4.dp, AppColors.Primary, CircleShape))
+            Box(Modifier.offset(x = thumbStart).size(THUMB).background(Color.White, CircleShape).border(2.dp, AppColors.Primary, CircleShape))
         }
     }
 }
@@ -304,10 +313,10 @@ private fun valueAt(x: Float, width: Int, thumbPx: Float, first: Int, span: Int,
 
 /** Bảng màu icon; [selected] là index trong `R.array.icon_colors`. */
 @Composable
-fun ColorPicker(title: String, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, swatch: Dp = 48.dp, contentPadding: PaddingValues = PaddingValues()) {
+fun ColorPicker(title: String, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, swatch: Dp = 48.dp, contentPadding: PaddingValues = PaddingValues(), titleStyle: TextStyle = appText(14, FontWeight.Bold, 20)) {
     val colors = integerArrayResource(R.array.icon_colors)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(title, Modifier.padding(contentPadding), style = appText(14, FontWeight.Bold, 20))
+        Text(title, Modifier.padding(contentPadding), style = titleStyle)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = contentPadding) {
             itemsIndexed(colors.toList()) { index, color ->
                 val isSelected = index == selected
@@ -345,7 +354,7 @@ fun SelectTile(
     modifier
         .clip(shape)
         .background(if (selected) selectedBackground else background)
-        .border(if (selected) 1.5.dp else 1.dp, if (selected) AppColors.Primary else border, shape)
+        .border(if (selected) 2.dp else 1.dp, if (selected) AppColors.Primary else border, shape)
         .clickable(role = Role.RadioButton, onClick = onClick)
         .semantics { this.selected = selected },
     contentAlignment = Alignment.Center,

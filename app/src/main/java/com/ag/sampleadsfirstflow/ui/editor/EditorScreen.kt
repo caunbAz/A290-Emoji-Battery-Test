@@ -3,6 +3,7 @@ package com.ag.sampleadsfirstflow.ui.editor
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,8 +28,8 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -52,9 +54,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -77,6 +81,8 @@ import com.ag.sampleadsfirstflow.ui.component.EmojiBattery
 import com.ag.sampleadsfirstflow.ui.component.EmptyMessage
 import com.ag.sampleadsfirstflow.ui.component.FieldLabel
 import com.ag.sampleadsfirstflow.ui.component.LeaveDialog
+import com.ag.sampleadsfirstflow.ui.component.PREVIEW_PERCENT
+import com.ag.sampleadsfirstflow.ui.component.PREVIEW_TIME
 import com.ag.sampleadsfirstflow.ui.component.PowerCard
 import com.ag.sampleadsfirstflow.ui.component.RemoteImage
 import com.ag.sampleadsfirstflow.ui.component.ScreenBackground
@@ -123,6 +129,29 @@ private fun EditorTarget.titleRes(): Int = when (this) {
     EditorTarget.Animation -> R.string.animation
     EditorTarget.Troll -> R.string.troll_battery
     is EditorTarget.Part -> type.titleRes()
+}
+
+@DrawableRes
+private fun CustomIconType.imageRes(): Int = when (this) {
+    CustomIconType.AIRPLANE -> R.drawable.img_part_airplane
+    CustomIconType.RINGER -> R.drawable.img_part_ringer
+    CustomIconType.DATE_TIME -> R.drawable.img_part_date_time
+    CustomIconType.HOTSPOT -> R.drawable.img_part_hotspot
+    CustomIconType.EMOTION -> R.drawable.img_part_emotion
+    CustomIconType.WIFI -> R.drawable.img_part_wifi
+    CustomIconType.SIGNAL -> R.drawable.img_part_signal
+    CustomIconType.DATA -> R.drawable.img_part_data
+    CustomIconType.CHARGE -> R.drawable.img_part_charge
+}
+
+/** Hình ở thẻ bật / tắt đầu màn. */
+@DrawableRes
+private fun EditorTarget.imageRes(): Int = when (this) {
+    EditorTarget.Notch -> R.drawable.img_part_notch
+    EditorTarget.Animation -> R.drawable.img_shortcut_animation
+    EditorTarget.Troll -> R.drawable.img_troll
+    is EditorTarget.Part -> type.imageRes()
+    EditorTarget.Custom, EditorTarget.Stickers -> R.drawable.img_pip
 }
 
 @Composable
@@ -231,7 +260,6 @@ private fun TabDock(selected: CustomTab, onSelect: (CustomTab) -> Unit) {
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (isSelected) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 8.dp).height(2.dp).background(AppColors.Indicator, CircleShape))
             }
         }
     }
@@ -266,9 +294,9 @@ private fun ImageGrid(items: List<ImageItem>, selectedId: Int, @StringRes label:
     }
 }
 
-/** Danh sách nền; ô đầu là nền trắng mặc định. Dùng cả ở tab Theme lẫn màn Themes. */
+/** Danh sách nền; ô đầu là nền trắng mặc định. Màn Themes bật [showSample] để vẽ thêm giờ và icon mẫu lên nền. */
 @Composable
-fun ThemeList(themes: List<ThemeItem>, selectedId: Int?, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun ThemeList(themes: List<ThemeItem>, selectedId: Int?, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, showSample: Boolean = false) {
     val shape = RoundedCornerShape(24.dp)
     LazyVerticalGrid(GridCells.Fixed(1), modifier, contentPadding = LIST_PADDING, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item("default") {
@@ -280,9 +308,31 @@ fun ThemeList(themes: List<ThemeItem>, selectedId: Int?, onSelect: (Int) -> Unit
         items(themes, key = { it.id }) { theme ->
             SelectTile(theme.id == selectedId, { onSelect(theme.id) }, Modifier.fillMaxWidth().height(44.dp), shape, AppColors.Tile, border = Color.Transparent) {
                 RemoteImage(theme.url, Modifier.fillMaxSize(), ContentScale.Crop)
+                if (showSample) SampleStatusBar(if (theme.isLightContent) Color.White else AppColors.Text)
             }
         }
     }
+}
+
+/** Giờ và icon mẫu cố định, chỉ để thấy nền trông ra sao khi có nội dung. */
+@Composable
+private fun SampleStatusBar(color: Color) = Row(
+    Modifier.fillMaxSize().padding(horizontal = 20.dp).clearAndSetSemantics { },
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(6.dp),
+) {
+    @Composable
+    fun Glyph(@DrawableRes res: Int) = Icon(painterResource(res), null, Modifier.size(16.dp), tint = color)
+    val style = appText(12, FontWeight.Bold, 16, color)
+    Text(PREVIEW_TIME, style = style)
+    Glyph(R.drawable.ic_status_ringer)
+    Glyph(R.drawable.ic_status_smile)
+    Spacer(Modifier.weight(1f))
+    Glyph(R.drawable.ic_status_airplane)
+    Glyph(R.drawable.ic_status_signal)
+    Glyph(R.drawable.ic_status_wifi)
+    Text(stringResource(R.string.percent_format, PREVIEW_PERCENT.toString()), style = style)
+    Image(painterResource(R.drawable.ic_status_battery_sample), null, Modifier.size(20.dp))
 }
 
 @Composable
@@ -299,6 +349,7 @@ private fun BarSettings(state: EditorUiState, viewModel: EditorViewModel) {
             { index -> viewModel.edit { it.copy(contentColorIndex = index) } },
             swatch = 32.dp,
             contentPadding = PaddingValues(horizontal = 16.dp),
+            titleStyle = appText(14, FontWeight.Medium, 20, AppColors.TextSecondary),
         )
     }
 }
@@ -324,6 +375,7 @@ private fun ColumnScope.PartEditor(state: EditorUiState, viewModel: EditorViewMo
         state.checked,
         viewModel::onToggle,
         Modifier.padding(16.dp),
+        image = target.imageRes(),
     )
     // Đang chỉnh thì bản mẫu luôn hiện phần đó, kể cả khi switch tắt.
     val preview = if (target is EditorTarget.Part && target.type == CustomIconType.DATE_TIME) state.draft else target.withVisible(state.draft, true)
@@ -442,9 +494,7 @@ private fun LazyGridScope.notchOptions(state: EditorUiState, viewModel: EditorVi
             { viewModel.edit { it.copy(notchStyleId = id) } },
             modifier.fillMaxWidth().height(80.dp),
             RoundedCornerShape(28.dp),
-            AppColors.Card,
-            AppColors.Selected,
-            Color.Transparent,
+            selectedBackground = AppColors.Selected,
         ) {
             if (res == null) Text(stringResource(R.string.none), style = appText(14, FontWeight.Medium, 20, AppColors.TextSecondary))
             else Image(painterResource(res), null, Modifier.fillMaxWidth().padding(horizontal = 12.dp).aspectRatio(240f / 42f))
@@ -474,7 +524,7 @@ private fun LazyGridScope.trollOptions(state: EditorUiState, viewModel: EditorVi
     fullRow("switch") {
         SwitchRow(stringResource(R.string.troll_mode), stringResource(R.string.troll_mode_message), state.checked, viewModel::onToggle, Modifier.padding(bottom = 16.dp))
     }
-    fullRow("description") { FieldLabel(stringResource(R.string.troll_description), Modifier.padding(bottom = 16.dp)) }
+    fullRow("description") { FieldLabel(stringResource(R.string.troll_description), Modifier.fillMaxWidth().padding(bottom = 16.dp), TextAlign.Center) }
     fullRow("percent") {
         val percent = (state.draft.trollPercent ?: SettingLimits.DEFAULT_TROLL_PERCENT).roundToInt()
         SliderRow(
@@ -515,7 +565,7 @@ private fun ColumnScope.StickersEditor(state: EditorUiState, viewModel: EditorVi
     val isFull = stickers.size >= SettingLimits.MAX_STICKERS
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.add_stickers), Modifier.weight(1f), style = appText(16, FontWeight.Bold, 24))
-        Text(stringResource(R.string.sticker_count_format, stickers.size, SettingLimits.MAX_STICKERS), style = appText(14, FontWeight.Medium, 20, AppColors.Primary))
+        Text(stringResource(R.string.sticker_count_format, stickers.size, SettingLimits.MAX_STICKERS), style = appText(14, FontWeight.Medium, 20, if (stickers.isEmpty()) AppColors.TextSecondary else AppColors.Primary))
     }
     val limitMessage = stringResource(R.string.sticker_limit_message, SettingLimits.MAX_STICKERS)
     LazyVerticalGrid(

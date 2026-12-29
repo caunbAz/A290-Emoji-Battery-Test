@@ -73,7 +73,7 @@ fun StickerCanvas(
             Text(
                 stringResource(R.string.sticker_hint),
                 Modifier.align(Alignment.Center).padding(horizontal = 24.dp),
-                style = appText(14, FontWeight.Medium, 20, AppColors.TextSecondary),
+                style = appText(14, FontWeight.Bold, 20),
                 textAlign = TextAlign.Center,
             )
         }

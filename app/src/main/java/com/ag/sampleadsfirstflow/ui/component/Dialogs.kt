@@ -67,6 +67,11 @@ fun AppDialogWindow(onDismiss: () -> Unit, alignment: Alignment = Alignment.Cent
     SideEffect {
         window ?: return@SideEffect
         window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
+        // Lớp phủ tự vẽ bằng màu của app, thay cho màu đen mặc định và dải đen sau status bar.
+        window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+        @Suppress("DEPRECATION")
+        window.statusBarColor = android.graphics.Color.TRANSPARENT
         // Phủ cả vùng tai thỏ / đục lỗ, nếu không phần đó thành một dải đen.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
@@ -76,7 +81,7 @@ fun AppDialogWindow(onDismiss: () -> Unit, alignment: Alignment = Alignment.Cent
             hide(WindowInsetsCompat.Type.navigationBars())
         }
     }
-    Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, indication = null, onClick = onDismiss), contentAlignment = alignment) {
+    Box(Modifier.fillMaxSize().background(AppColors.Scrim).clickable(remember { MutableInteractionSource() }, indication = null, onClick = onDismiss), contentAlignment = alignment) {
         // Chặn chạm xuyên qua phần nội dung.
         Box(Modifier.clickable(remember { MutableInteractionSource() }, indication = null) { }) { content() }
     }

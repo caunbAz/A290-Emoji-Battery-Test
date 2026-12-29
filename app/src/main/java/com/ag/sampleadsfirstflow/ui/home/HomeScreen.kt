@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -23,6 +24,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.painterResource
@@ -33,10 +36,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ag.sampleadsfirstflow.R
 import com.ag.sampleadsfirstflow.data.model.CustomIconType
+import com.ag.sampleadsfirstflow.data.model.EmojiBatterySettings
+import com.ag.sampleadsfirstflow.data.model.EmojiCatalog
 import com.ag.sampleadsfirstflow.ui.component.BrandHeader
 import com.ag.sampleadsfirstflow.ui.component.PowerCard
-import com.ag.sampleadsfirstflow.ui.component.SectionTitle
 import com.ag.sampleadsfirstflow.ui.component.ScreenBackground
+import com.ag.sampleadsfirstflow.ui.component.SectionTitle
+import com.ag.sampleadsfirstflow.ui.component.StatusBarPreview
 import com.ag.sampleadsfirstflow.ui.component.safeClick
 import com.ag.sampleadsfirstflow.ui.editor.CustomTab
 import com.ag.sampleadsfirstflow.ui.editor.EditorTarget
@@ -75,22 +81,32 @@ private const val PART_COLUMNS = 3
 
 /** Thẻ bật / tắt status bar giả ở đầu các tab. */
 @Composable
-fun MainPowerCard(checked: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, switchModifier: Modifier = Modifier) = PowerCard(
+fun MainPowerCard(
+    checked: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+    switchModifier: Modifier = Modifier,
+    background: Brush = AppColors.PowerGradient,
+) = PowerCard(
     stringResource(if (checked) R.string.power_title_on else R.string.power_title_off),
     stringResource(if (checked) R.string.power_message_on else R.string.power_message_off),
-    checked, onToggle, modifier, switchModifier,
+    checked, onToggle, modifier, switchModifier, background = background,
 )
 
 /** [onSwitchPlaced] báo vị trí switch để vẽ coach mark. */
 @Composable
-fun HomeScreen(checked: Boolean, onToggle: () -> Unit, onNavigate: (String) -> Unit, onSwitchPlaced: (Rect) -> Unit) = ScreenBackground {
+fun HomeScreen(settings: EmojiBatterySettings, catalog: EmojiCatalog, checked: Boolean, onToggle: () -> Unit, onNavigate: (String) -> Unit, onSwitchPlaced: (Rect) -> Unit) = ScreenBackground {
     BrandHeader(stringResource(R.string.home_title)) { onNavigate(Routes.SETTINGS) }
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-        MainPowerCard(checked, onToggle, switchModifier = Modifier.onGloballyPositioned { onSwitchPlaced(it.boundsInRoot()) })
+        val switchModifier = Modifier.onGloballyPositioned { onSwitchPlaced(it.boundsInRoot()) }
+        if (checked) MainPowerCard(true, onToggle, switchModifier = switchModifier)
+        else OffCard(settings, catalog) { MainPowerCard(false, onToggle, switchModifier = switchModifier, background = SolidColor(Color.Transparent)) }
         Section(R.string.section_quick_customize) {
-            SHORTCUTS.chunked(2).forEach { row ->
-                Row(Modifier.padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    row.forEach { ShortcutCard(it, Modifier.weight(1f)) { onNavigate(it.route) } }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SHORTCUTS.chunked(2).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        row.forEach { ShortcutCard(it, Modifier.weight(1f)) { onNavigate(it.route) } }
+                    }
                 }
             }
         }
@@ -103,6 +119,16 @@ fun HomeScreen(checked: Boolean, onToggle: () -> Unit, onNavigate: (String) -> U
             }
         }
     }
+}
+
+/** Đang tắt thì cho xem trước status bar sẽ hiện ra. */
+@Composable
+private fun OffCard(settings: EmojiBatterySettings, catalog: EmojiCatalog, card: @Composable () -> Unit) = Column(
+    Modifier.fillMaxWidth().heightIn(min = 172.dp).clip(RoundedCornerShape(24.dp)).background(AppColors.PowerGradient).padding(top = 14.dp, bottom = 14.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+) {
+    card()
+    StatusBarPreview(settings, catalog, Modifier.padding(horizontal = 14.dp))
 }
 
 @Composable
@@ -130,9 +156,9 @@ private fun TrollCard(onClick: () -> Unit) {
         Modifier.fillMaxWidth().height(76.dp).clip(RoundedCornerShape(20.dp)).background(AppColors.TrollCard).safeClick(onClick = onClick).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(painterResource(R.drawable.img_part_battery), null, Modifier.size(52.dp))
+        Image(painterResource(R.drawable.img_troll), null, Modifier.size(52.dp))
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            Text(stringResource(R.string.troll_battery), style = appText(16, FontWeight.Bold, 24), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.shortcut_troll_title), style = appText(16, FontWeight.Bold, 24), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(stringResource(R.string.shortcut_troll_message), style = appText(12, FontWeight.Medium, 16, AppColors.TextSecondary), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }

@@ -38,7 +38,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
@@ -57,6 +59,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -228,7 +231,7 @@ private fun NavHostController.close() {
 
 @Composable
 private fun Toast(text: String) = Row(
-    Modifier.clip(RoundedCornerShape(24.dp)).background(AppColors.Text).padding(start = 12.dp, end = 16.dp, top = 12.dp, bottom = 12.dp)
+    Modifier.shadow(8.dp, RoundedCornerShape(24.dp)).background(AppColors.Text).padding(start = 12.dp, end = 16.dp, top = 12.dp, bottom = 12.dp)
         .semantics { liveRegion = LiveRegionMode.Polite },
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -260,7 +263,7 @@ private fun MainTabs(viewModel: MainViewModel, onNavigate: (String) -> Unit, onT
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f)) {
                 when (tab) {
-                    MainTab.HOME -> HomeScreen(checked, onToggle, onNavigate) { switchBounds = it }
+                    MainTab.HOME -> HomeScreen(settings, catalog, checked, onToggle, onNavigate) { switchBounds = it }
                     MainTab.EXPLORE -> ExploreScreen(catalog, { onNavigate(Routes.SETTINGS) }) { onNavigate(Routes.custom(presetId = it)) }
                     MainTab.GESTURES -> GesturesScreen(settings, checked, onToggle, viewModel::update) { onNavigate(Routes.SETTINGS) }
                 }
@@ -296,7 +299,7 @@ private fun BottomNav(selected: MainTab, onSelect: (MainTab) -> Unit) = Column(M
     }
 }
 
-/** Làm tối cả màn, chừa lỗ quanh [target] (px, theo gốc cửa sổ). Chạm vào lỗ là [onTarget], chỗ khác là [onDismiss]. */
+/** Làm tối cả màn, làm nổi switch ở [target] (px, theo gốc cửa sổ). Chạm vào đó là [onTarget], chỗ khác là [onDismiss]. */
 @Composable
 private fun CoachMark(target: Rect, onDismiss: () -> Unit, onTarget: () -> Unit) = Box(Modifier.fillMaxSize()) {
     val density = LocalDensity.current
@@ -308,9 +311,15 @@ private fun CoachMark(target: Rect, onDismiss: () -> Unit, onTarget: () -> Unit)
             .pointerInput(hole) { detectTapGestures { if (hole.contains(it)) onTarget() else onDismiss() } },
     ) {
         val radius = CornerRadius(28.dp.toPx())
-        drawRect(AppColors.Text.copy(alpha = 0.6f))
-        drawRoundRect(Color.Black, hole.topLeft, hole.size, radius, blendMode = BlendMode.Clear)
+        drawRect(AppColors.Scrim)
+        drawRoundRect(AppColors.Text, hole.topLeft, hole.size, radius, blendMode = BlendMode.Src)
         drawRoundRect(Color.White, hole.topLeft, hole.size, radius, style = Stroke(2.dp.toPx()))
+        // Vẽ lại switch lớn và sáng hơn để nổi trên nền tối.
+        val track = hole.deflate(8.dp.toPx())
+        drawRoundRect(Color.White, track.topLeft, track.size, CornerRadius(track.height / 2))
+        val knob = track.height / 2 - 4.dp.toPx()
+        val knobX = if (layoutDirection == LayoutDirection.Rtl) track.right - track.height / 2 else track.left + track.height / 2
+        drawCircle(AppColors.SwitchOff, knob, Offset(knobX, track.center.y))
     }
     Text(
         label,

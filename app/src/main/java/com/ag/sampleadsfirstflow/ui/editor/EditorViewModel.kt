@@ -125,6 +125,7 @@ class EditorViewModel(
     private fun appliedMessage(applied: EditorDraft): Int = when {
         !applied.target.isVisible(applied.current) -> R.string.saved_but_hidden
         applied.target == EditorTarget.Stickers -> R.string.stickers_applied
+        applied.target == EditorTarget.Animation -> R.string.animation_applied
         applied.target == EditorTarget.Troll -> R.string.troll_mode_is_on
         else -> R.string.applied_to_status_bar
     }

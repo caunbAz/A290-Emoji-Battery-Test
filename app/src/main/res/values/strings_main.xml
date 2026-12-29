@@ -33,6 +33,7 @@
     <string name="section_just_for_fun">Just for fun</string>
     <string name="section_status_bar_parts">Status bar parts</string>
     <string name="shortcut_status_bar">Status Bar</string>
+    <string name="shortcut_troll_title">Troll Battery</string>
     <string name="shortcut_troll_message">Show a fake battery percentage</string>
 
     <!-- Status bar parts -->
@@ -54,13 +55,13 @@
     <string name="part_emotion">Emotion</string>
 
     <!-- Categories -->
-    <string name="category_trending">Trending</string>
+    <string name="category_trending">Hot</string>
     <string name="category_animal">Animal</string>
-    <string name="category_funny">Funny</string>
+    <string name="category_funny">Face</string>
     <string name="category_love">Love</string>
     <string name="category_cool">Cool</string>
-    <string name="category_characters">Characters</string>
-    <string name="category_holidays">Holidays</string>
+    <string name="category_characters">Chibi</string>
+    <string name="category_holidays">Holiday</string>
     <string name="category_cartoon">Cartoon</string>
     <string name="category_flower">Flower</string>
     <string name="category_christmas">Christmas</string>
@@ -85,7 +86,7 @@
     <string name="show_date_message">Next to the time</string>
     <string name="date_template">Date template</string>
     <string name="show_emotion">Show emotion</string>
-    <string name="show_emotion_message">Next to the time</string>
+    <string name="show_emotion_message">Mood face on status bar</string>
     <string name="emotion_style">Emotion style</string>
     <string name="data_type">Data type</string>
     <string name="charge_style">Charge style</string>
@@ -106,6 +107,7 @@
     <string name="fake_percent">Fake percent</string>
     <string name="applied_to_status_bar">Applied to your status bar</string>
     <string name="saved_but_hidden">Saved. Turn on the switch to show it</string>
+    <string name="animation_applied">Animation applied</string>
     <string name="stickers_applied">Stickers applied</string>
     <string name="troll_mode_is_on">Troll mode is on</string>
 
@@ -133,7 +135,7 @@
     <string name="leave_title">Leave without applying?</string>
     <string name="leave_message">Your changes are not applied yet. Apply them to your status bar first?</string>
     <string name="permission_title">Accessibility Permission</string>
-    <string name="permission_message">This app requires Accessibility Service permission to enable custom battery and status bar features.\n\nThe Accessibility Service is used to:\n• Detect and align system UI elements (such as the status bar)</string>
+    <string name="permission_message">This app requires Accessibility Service permission to enable custom battery and status bar features.\n\nThe Accessibility Service is used to:\nDetect and align system UI elements (such as the status bar)</string>
     <string name="permission_terms">I have read and agree terms of service</string>
     <string name="exit_message">Do you want to exit the app?</string>
     <string name="notification_message">Allow %1$s to send you notifications</string>

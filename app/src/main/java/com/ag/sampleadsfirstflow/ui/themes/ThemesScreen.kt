@@ -13,5 +13,5 @@ import com.ag.sampleadsfirstflow.ui.editor.ThemeList
 @Composable
 fun ThemesScreen(themes: List<ThemeItem>, selectedId: Int, onBack: () -> Unit, onSelect: (Int) -> Unit) = ScreenBackground {
     EditorHeader(stringResource(R.string.themes), onBack)
-    ThemeList(themes, selectedId, onSelect, Modifier.weight(1f))
+    ThemeList(themes, selectedId, onSelect, Modifier.weight(1f), showSample = true)
 }

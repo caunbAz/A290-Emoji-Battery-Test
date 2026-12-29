@@ -97,7 +97,7 @@ fun GesturesScreen(
     onSettings: () -> Unit,
 ) = ScreenBackground {
     var editing by rememberSaveable { mutableStateOf<StatusBarGesture?>(null) }
-    BrandHeader(stringResource(R.string.tab_gestures), onSettings)
+    BrandHeader(stringResource(R.string.home_title), onSettings)
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         MainPowerCard(checked, onToggle)
         Divider()
@@ -140,7 +140,7 @@ private fun Divider() = Box(Modifier.fillMaxWidth().height(1.dp).background(AppC
 private fun GestureTile(gesture: StatusBarGesture, action: GestureAction, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val isHorizontal = gesture == StatusBarGesture.SWIPE_LEFT_TO_RIGHT || gesture == StatusBarGesture.SWIPE_RIGHT_TO_LEFT
     Column(
-        modifier.height(116.dp).alpha(if (enabled) 1f else 0.5f).clip(RoundedCornerShape(24.dp)).background(AppColors.Card)
+        modifier.height(116.dp).alpha(if (enabled) 1f else 0.3f).clip(RoundedCornerShape(24.dp)).background(AppColors.Card)
             .safeClick(enabled, onClick = onClick).padding(12.dp),
     ) {
         Icon(painterResource(gesture.iconRes()), null, Modifier.size(40.dp).padding(4.dp), tint = Color.Unspecified)
@@ -164,10 +164,13 @@ private fun ActionSheet(gesture: StatusBarGesture, current: GestureAction, onApp
             Modifier.fillMaxWidth().heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.85f).dp)
                 .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).background(Color.White).padding(horizontal = 16.dp),
         ) {
-            Box(Modifier.align(Alignment.CenterHorizontally).padding(top = 12.dp).size(40.dp, 4.dp).background(AppColors.Divider, CircleShape))
+            Box(Modifier.align(Alignment.CenterHorizontally).padding(top = 8.dp).size(40.dp, 4.dp).background(AppColors.Divider, CircleShape))
             Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(gesture.titleRes()), Modifier.weight(1f), style = appText(18, FontWeight.Bold, 28))
-                IconButton(R.drawable.ic_eb_close, stringResource(R.string.close), onDismiss)
+                Box(contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(32.dp).background(AppColors.Card, CircleShape))
+                    IconButton(R.drawable.ic_eb_close, stringResource(R.string.close), onDismiss)
+                }
             }
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 GestureAction.entries.forEach { action ->
