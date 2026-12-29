@@ -12,6 +12,7 @@ import com.ads.control.ads.wrapper.ResumeLoadMode
 import com.ads.control.billing.AppPurchase
 import com.ag.sampleadsfirstflow.base.BaseActivity
 import com.ag.sampleadsfirstflow.flow.AdRemoteKeys
+import com.ag.sampleadsfirstflow.remoteconfig.config.RemoteAdsConfiguration
 import com.ag.sampleadsfirstflow.remoteconfig.remoteAds
 import com.ag.sampleadsfirstflow.ui.splash.SplashActivity
 import kotlinx.coroutines.Job
@@ -47,6 +48,7 @@ object AdsBootstrap {
      * are set up again here; otherwise that whole session has no ads.
      */
     fun restoreAfterProcessRestore(application: Application) {
+        if (!RemoteAdsConfiguration.IS_ADS_ON) return
         application.registerActivityLifecycleCallbacks(ProcessRestoreCallbacks(application))
     }
 

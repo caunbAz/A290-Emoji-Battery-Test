@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:paddingHorizontal="4dp">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvName"
+        style="@style/Text_700"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_43sdp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_status_bar_style"
+        android:gravity="center"
+        android:textSize="@dimen/_13ssp"
+        tools:backgroundTint="@color/style_mint"
+        tools:text="@string/style_mint" />
+
+    <View
+        android:id="@+id/vSelected"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_43sdp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_status_bar_style_selected"
+        android:visibility="invisible"
+        tools:visibility="visible" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/imgCheck"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="top|end"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_buddy_check"
+        android:visibility="invisible"
+        tools:visibility="visible" />
+</FrameLayout>

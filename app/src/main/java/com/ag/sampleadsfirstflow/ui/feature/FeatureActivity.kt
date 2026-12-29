@@ -12,14 +12,13 @@ import com.ag.sampleadsfirstflow.databinding.ActivityFeatureBinding
 import com.ag.sampleadsfirstflow.model.FeatureScreenType
 import com.ag.sampleadsfirstflow.ui.home.MainActivity
 import com.ag.sampleadsfirstflow.utils.Resources
-import com.ag.sampleadsfirstflow.utils.extensions.gone
 import com.ag.sampleadsfirstflow.utils.extensions.parcelable
-import com.ag.sampleadsfirstflow.utils.extensions.visible
 import com.ag.sampleadsfirstflow.utils.view.GridSpacingItemDecoration
 import com.intuit.sdp.R
 
 abstract class FeatureActivity : BaseActivity<ActivityFeatureBinding>() {
     companion object {
+        private const val SPAN_COUNT = 2
         private var scrollOffsetY: Int = 0
         private const val ARG_SCREEN_TYPE = "ARG_SCREEN_TYPE"
 
@@ -55,7 +54,7 @@ abstract class FeatureActivity : BaseActivity<ActivityFeatureBinding>() {
 
     override fun updateUI(savedInstanceState: Bundle?) {
         initListener()
-        binding.rcvFeature.layoutManager = GridLayoutManager(this, 3).also {
+        binding.rcvFeature.layoutManager = GridLayoutManager(this, SPAN_COUNT).also {
             if (screenType is FeatureScreenType.Feature2) {
                 it.scrollToPositionWithOffset(0, -1 * scrollOffsetY)
             }
@@ -63,18 +62,16 @@ abstract class FeatureActivity : BaseActivity<ActivityFeatureBinding>() {
         binding.rcvFeature.adapter = featureAdapter
         binding.rcvFeature.addItemDecoration(
             GridSpacingItemDecoration(
-                3,
-                resources.getDimensionPixelSize(R.dimen._6sdp)
+                SPAN_COUNT,
+                resources.getDimensionPixelSize(R.dimen._13sdp)
             )
         )
         if (screenType is FeatureScreenType.Feature1) {
             Resources.listFeature.forEach {
                 it.isSelected = false
             }
-            binding.btnDone.gone()
-        } else {
-            binding.btnDone.visible()
         }
+        updateContinueButton()
         featureAdapter.submitList(Resources.listFeature)
     }
 
@@ -92,7 +89,15 @@ abstract class FeatureActivity : BaseActivity<ActivityFeatureBinding>() {
     private fun onClickFeature() {
         if (screenType is FeatureScreenType.Feature1) {
             navigateToScreenDup()
+        } else {
+            updateContinueButton()
         }
+    }
+
+    /** The first screen only waits for a tap; the second one goes on once a style is picked. */
+    private fun updateContinueButton() {
+        binding.btnDone.isEnabled =
+            screenType is FeatureScreenType.Feature2 && Resources.listFeature.any { it.isSelected }
     }
 
     private fun navigateToScreenDup() {

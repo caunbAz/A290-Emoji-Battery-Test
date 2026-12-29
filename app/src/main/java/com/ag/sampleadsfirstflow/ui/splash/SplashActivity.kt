@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -26,6 +27,7 @@ import com.ag.sampleadsfirstflow.databinding.ActivitySplashBinding
 import com.ag.sampleadsfirstflow.flow.FirstFlowNavigator
 import com.ag.sampleadsfirstflow.remoteconfig.RemoteInitializer
 import com.ag.sampleadsfirstflow.remoteconfig.analytics.Analytics
+import com.ag.sampleadsfirstflow.remoteconfig.config.RemoteAdsConfiguration
 import com.ag.sampleadsfirstflow.remoteconfig.remoteAds
 import com.ag.sampleadsfirstflow.remoteconfig.remoteLogic
 import com.ag.sampleadsfirstflow.ui.dialog.NoInternetDialog
@@ -95,6 +97,7 @@ class  SplashActivity : BaseActivity<ActivitySplashBinding>(), AdSplashCompleteL
     override fun updateUI(savedInstanceState: Bundle?) {
         isSessionCounted = savedInstanceState?.getBoolean(STATE_SESSION_COUNTED) == true
         val isAfterReconnect = savedInstanceState?.getBoolean(STATE_AFTER_RECONNECT) == true
+        binding.tvAdsNotice.isVisible = RemoteAdsConfiguration.IS_ADS_ON
         AdSplashManager.instance.reset()
         splashJob = lifecycleScope.launch {
             if (!hasInternetAccess()) {
@@ -240,6 +243,10 @@ class  SplashActivity : BaseActivity<ActivitySplashBinding>(), AdSplashCompleteL
     }
 
     private suspend fun requestUmp() {
+        if (!RemoteAdsConfiguration.IS_ADS_ON) {
+            consentResult = ConsentResult.NotRequired
+            return
+        }
         val result = AdsConsentManager.getInstance(this).requestConsent(this)
         consentResult = result
         when (result) {

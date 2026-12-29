@@ -43,7 +43,10 @@ class LanguageDownloadV2Activity : LanguageV2Activity() {
         super.onResume()
         InterstitialAdManager.isCloseInterSplash.observe(this@LanguageDownloadV2Activity) {
             if (it) {
-                countDownSkip(remoteLogic.languageDownloadingConfig.showTimeMs) {
+                countDownSkip(
+                    remoteLogic.languageDownloadingConfig.showTimeMs,
+                    onProgress = { progress -> binding.progressIndicatorLoad.progress = progress },
+                ) {
                     if (LanguageIntroConfig.isLoadingEnabled) {
                         start(this@LanguageDownloadV2Activity, LanguageV2ScreenType.Loading)
                     } else {

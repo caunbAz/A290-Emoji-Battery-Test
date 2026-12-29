@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/_41sdp"
+    android:background="@drawable/bg_status_bar_pill"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_12sdp"
+    tools:backgroundTint="@color/style_mint">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/Text_700"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="@string/preview_time"
+        android:textSize="@dimen/_13ssp" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/imgBuddy"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:importantForAccessibility="no"
+        tools:src="@drawable/img_buddy_sunny" />
+
+    <View
+        android:layout_width="@dimen/_58sdp"
+        android:layout_height="@dimen/_21sdp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:background="@drawable/bg_status_bar_pill"
+        android:backgroundTint="@color/status_bar_camera" />
+
+    <View
+        android:layout_width="3dp"
+        android:layout_height="6dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginBottom="@dimen/_13sdp"
+        android:layout_gravity="bottom"
+        android:background="@color/white" />
+
+    <View
+        android:layout_width="3dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginBottom="@dimen/_13sdp"
+        android:layout_gravity="bottom"
+        android:background="@color/white" />
+
+    <View
+        android:layout_width="3dp"
+        android:layout_height="14dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginBottom="@dimen/_13sdp"
+        android:layout_gravity="bottom"
+        android:background="@color/white" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvBattery"
+        style="@style/Text_700"
+        android:layout_width="@dimen/_35sdp"
+        android:layout_height="@dimen/_20sdp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:background="@drawable/bg_status_bar_pill"
+        android:gravity="center"
+        android:text="@string/preview_battery"
+        android:textSize="@dimen/_10ssp"
+        tools:textColor="@color/style_mint" />
+
+    <View
+        android:layout_width="3dp"
+        android:layout_height="8dp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="1dp"
+        android:background="@color/white" />
+</LinearLayout>

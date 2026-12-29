@@ -6,7 +6,6 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ag.sampleadsfirstflow.R
 import com.ag.sampleadsfirstflow.databinding.ItemLfoLanguageBinding
 import com.ag.sampleadsfirstflow.ui.language.LanguageItem
 import com.ag.sampleadsfirstflow.utils.extensions.locked
@@ -78,25 +77,13 @@ class LfoAdapter : ListAdapter<LanguageItem, LfoAdapter.LanguageViewHolder>(
                 if (item.isChoose) return@setOnClickListener
                 onItemSelected(item)
             }
-            binding.llItemLanguage.setBackgroundResource(
-                if (item.isChoose) {
-                    R.drawable.bg_radius_12_outline
-                } else {
-                    R.drawable.bg_radius_12
-                }
-            )
+            binding.llItemLanguage.isSelected = item.isChoose
             updateTutorialLanguage(item)
         }
 
         fun bindViewSelected(selected: Boolean) {
             binding.imgItemSelect.isSelected = selected
-            binding.llItemLanguage.setBackgroundResource(
-                if (selected) {
-                    R.drawable.bg_radius_12_outline
-                } else {
-                    R.drawable.bg_radius_12
-                }
-            )
+            binding.llItemLanguage.isSelected = selected
         }
 
         private fun updateTutorialLanguage(item: LanguageItem) {

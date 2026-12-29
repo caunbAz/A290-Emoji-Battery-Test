@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -30,6 +31,7 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
         var userAction = UserAction.NEXT
     }
 
+    private val lookViewModel: OnboardingLookViewModel by viewModels()
     private var jobNextPage: Job? = null
     var isInOnboardingFull = false
 
@@ -107,6 +109,11 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
 
     override fun updateUI(savedInstanceState: Bundle?) {
         binding.tvNext.setOnClickListener { nextPage() }
+        // spaceArt sets the artwork's design ratio and does not depend on the ad container, so hiding
+        // the ad keeps the full artwork. Only on short screens does the text move up and trim it.
+        binding.llContent.addOnLayoutChangeListener { _, _, top, _, _, _, _, _, _ ->
+            lookViewModel.onArtHeightChanged(top - binding.viewPager.top)
+        }
         binding.viewPager.adapter = adapter
         binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
@@ -129,7 +136,7 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
 
     private fun updateTextNext() {
         if (getCurrentItem() >= listFragment.size - 1) {
-            binding.tvNext.text = getString(R.string.get_started)
+            binding.tvNext.text = getString(R.string.action_continue)
         } else {
             binding.tvNext.text = getString(R.string.next)
         }
@@ -145,23 +152,14 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
             .count { it.fragment is OnboardingFragment } - 1
 
         binding.indicatorView.setIndicatorActive(indicatorIndex)
-        when (indicatorIndex) {
-            0 -> {
-                binding.tvTitle.text = getString(R.string.title_onboarding_1)
-            }
-
-            1 -> {
-                binding.tvTitle.text = getString(R.string.title_onboarding_2)
-            }
-
-            2 -> {
-                binding.tvTitle.text = getString(R.string.title_onboarding_3)
-            }
-
-            else -> {
-                binding.tvTitle.text = getString(R.string.title_onboarding_4)
-            }
+        val (title, description) = when (indicatorIndex) {
+            0 -> R.string.title_onboarding_1 to R.string.desc_onboarding_1
+            1 -> R.string.title_onboarding_2 to R.string.desc_onboarding_2
+            2 -> R.string.title_onboarding_3 to R.string.desc_onboarding_3
+            else -> R.string.title_onboarding_4 to R.string.desc_onboarding_4
         }
+        binding.tvTitle.setText(title)
+        binding.tvDescription.setText(description)
     }
 
     private fun getCurrentItem(): Int {
@@ -215,6 +213,10 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
 
     override fun loadAd() {
         super.loadAd()
+        if (!remoteAds.isAdsEnable) {
+            binding.flNativeAd.isVisible = false
+            return
+        }
         nativeAdsWrapper.setupNativeAd("native_onboarding")
     }
 
@@ -222,8 +224,7 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
         val index = getCurrentItem()
         if (index !in listFragment.indices) return
         val currentFragment = listFragment[getCurrentItem()]
-        binding.llTabLayout.isVisible = currentFragment.showTabLayout
-        binding.tvTitle.isVisible = currentFragment.showTabLayout
+        binding.llContent.isVisible = currentFragment.showTabLayout
         if (currentFragment.shouldShowAd()) {
             requestAds()
         } else {
@@ -240,6 +241,8 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
     }
 
     private fun cancelAds() {
+        // The helper would turn the container invisible, which leaves a hole under the text.
+        if (!remoteAds.isAdsEnable) return
         nativeAdsWrapper.cancelRequest()
     }
 
