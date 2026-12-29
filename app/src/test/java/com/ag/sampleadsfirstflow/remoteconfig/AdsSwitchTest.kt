@@ -19,4 +19,10 @@ class AdsSwitchTest {
         config.canRequestAdsProvider = { false }
         assertFalse(config.canRequestAds)
     }
+
+    @Test
+    fun `ads stay off even when consent is granted`() {
+        config.canRequestAdsProvider = { true }
+        assertFalse(config.isAdsEnable)
+    }
 }

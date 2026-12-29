@@ -194,8 +194,12 @@ class RemoteAdsConfiguration private constructor() : BaseRemoteConfiguration() {
     val canRequestAds: Boolean
         get() = IS_ADS_ON && runCatching { canRequestAdsProvider() }.getOrDefault(false)
 
-    /** Every ad config goes through this, so no ad is requested without valid consent. */
-    val isAdsEnable: Boolean get() = AdsEnable.get() && canRequestAds
+    /**
+     * Every ad config goes through this. Hard-coded off: the first version ships without ads and
+     * remote config must not be able to turn them on. To bring ads back, return
+     * `AdsEnable.get() && canRequestAds` (no ad without valid consent) and set [IS_ADS_ON].
+     */
+    val isAdsEnable: Boolean get() = false
     val metaCtrLow: Boolean get() = MetaCtrLow.get()
 
 
@@ -366,8 +370,8 @@ class RemoteAdsConfiguration private constructor() : BaseRemoteConfiguration() {
 
     companion object {
         /**
-         * Master switch, off until the ad placements are ready. While off, no consent form, SDK
-         * network init or ad request happens and the first-open flow runs through its no-ads path.
+         * Switch for the consent form, the ads network init and the ad notice on splash. Separate
+         * from [isAdsEnable], which can only be true after consent has been requested.
          */
         const val IS_ADS_ON = false
 
