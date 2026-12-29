@@ -191,7 +191,8 @@ class RemoteAdsConfiguration private constructor() : BaseRemoteConfiguration() {
     @Volatile
     var canRequestAdsProvider: () -> Boolean = { true }
 
-    val canRequestAds: Boolean get() = runCatching { canRequestAdsProvider() }.getOrDefault(false)
+    val canRequestAds: Boolean
+        get() = IS_ADS_ON && runCatching { canRequestAdsProvider() }.getOrDefault(false)
 
     /** Every ad config goes through this, so no ad is requested without valid consent. */
     val isAdsEnable: Boolean get() = AdsEnable.get() && canRequestAds
@@ -364,6 +365,12 @@ class RemoteAdsConfiguration private constructor() : BaseRemoteConfiguration() {
         }.getOrElse { emptyList() }
 
     companion object {
+        /**
+         * Master switch, off until the ad placements are ready. While off, no consent form, SDK
+         * network init or ad request happens and the first-open flow runs through its no-ads path.
+         */
+        const val IS_ADS_ON = false
+
         private const val PREFS_NAME = "remote_config_ads_prefs"
 
         @Volatile

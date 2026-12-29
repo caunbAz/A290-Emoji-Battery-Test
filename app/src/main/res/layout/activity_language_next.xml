@@ -4,27 +4,27 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@drawable/bg_first_flow"
     android:layoutDirection="locale"
     android:textDirection="locale">
 
     <LinearLayout
         android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="?actionBarSize"
+        android:layout_height="48dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         app:layout_constraintTop_toTopOf="parent">
 
         <androidx.appcompat.widget.AppCompatTextView
-            style="@style/Text_500"
+            style="@style/Text_700"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginStart="@dimen/_13sdp"
             android:layout_weight="1"
-            android:text="@string/language"
+            android:text="@string/apply_language"
             android:textColor="@color/black"
-            android:textSize="@dimen/_14sdp" />
+            android:textSize="@dimen/_15ssp" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/buttonDone"
@@ -51,32 +51,31 @@
     <LinearLayout
         android:id="@+id/lnLanguage"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/_47sdp"
         android:layout_marginHorizontal="@dimen/_13sdp"
         android:layout_marginTop="@dimen/_13sdp"
-        android:background="@drawable/bg_radius_12_outline"
+        android:background="@drawable/bg_language_item_selected"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/_12sdp"
-        android:paddingVertical="@dimen/_10sdp"
+        android:paddingHorizontal="@dimen/_13sdp"
         app:layout_constraintTop_toBottomOf="@id/flNativeAdSmall">
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/imgItemFlag"
-            android:layout_width="@dimen/_24sdp"
-            android:layout_height="@dimen/_24sdp"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
             tools:src="@tools:sample/avatars" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvItemName"
-            style="@style/Text_400"
+            style="@style/Text_500"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_10sdp"
+            android:layout_marginHorizontal="@dimen/_13sdp"
             android:layout_weight="1"
             android:textAlignment="viewStart"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_11sdp"
+            android:textColor="@color/text_title"
+            android:textSize="@dimen/_12ssp"
             tools:text="English" />
 
         <androidx.appcompat.widget.AppCompatImageView
@@ -97,12 +96,12 @@
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_60sdp">
+            android:layout_height="@dimen/_53sdp">
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/icDone"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:padding="@dimen/_6sdp"
+                android:padding="@dimen/_3sdp"
                 android:src="@drawable/iv_apply_language" />
 
         </FrameLayout>
@@ -115,11 +114,11 @@
             android:layout_marginHorizontal="@dimen/_16sdp"
             android:layout_marginTop="@dimen/_10sdp"
             android:elevation="@dimen/_10sdp"
-            android:fontFamily="@font/roboto_400"
+            android:fontFamily="@font/roboto_500"
             android:gravity="center"
             android:text="@string/changes_applied"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_11sdp" />
+            android:textColor="@color/text_title"
+            android:textSize="@dimen/_12ssp" />
     </LinearLayout>
 
     <FrameLayout

@@ -26,6 +26,7 @@ import com.ag.sampleadsfirstflow.databinding.ActivitySplashBinding
 import com.ag.sampleadsfirstflow.flow.FirstFlowNavigator
 import com.ag.sampleadsfirstflow.remoteconfig.RemoteInitializer
 import com.ag.sampleadsfirstflow.remoteconfig.analytics.Analytics
+import com.ag.sampleadsfirstflow.remoteconfig.config.RemoteAdsConfiguration
 import com.ag.sampleadsfirstflow.remoteconfig.remoteAds
 import com.ag.sampleadsfirstflow.remoteconfig.remoteLogic
 import com.ag.sampleadsfirstflow.ui.dialog.NoInternetDialog
@@ -240,6 +241,10 @@ class  SplashActivity : BaseActivity<ActivitySplashBinding>(), AdSplashCompleteL
     }
 
     private suspend fun requestUmp() {
+        if (!RemoteAdsConfiguration.IS_ADS_ON) {
+            consentResult = ConsentResult.NotRequired
+            return
+        }
         val result = AdsConsentManager.getInstance(this).requestConsent(this)
         consentResult = result
         when (result) {

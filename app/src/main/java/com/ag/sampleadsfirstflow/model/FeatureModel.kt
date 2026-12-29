@@ -1,8 +1,10 @@
 package com.ag.sampleadsfirstflow.model
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+
 data class FeatureModel(
-    val icon: Int,
-    val packageName: String,
-    val name: String,
+    @param:DrawableRes val icon: Int,
+    @param:StringRes val name: Int,
     var isSelected: Boolean = false,
 )

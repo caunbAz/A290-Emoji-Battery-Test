@@ -31,7 +31,7 @@ class LanguageDownloadV3Activity : LanguageV3Activity(){
             if (it) {
                 countDownSkip(
                     remoteLogic.languageDownloadingConfig.showTimeMs,
-                    onProgress = { progress -> binding.progressIndicator.progress = progress },
+                    onProgress = { progress -> binding.progressIndicatorLoad.progress = progress },
                 ) {
                     // Loading screen can be turned off remotely; then the picker follows directly.
                     if (LanguageIntroConfig.isLoadingEnabled) navigateToLangLoading() else navigateToLang1()

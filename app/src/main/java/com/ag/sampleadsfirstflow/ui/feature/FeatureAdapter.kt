@@ -13,7 +13,7 @@ class FeatureAdapter(
 ) : ListAdapter<FeatureModel, FeatureAdapter.FeatureViewHolder>(
     object : DiffUtil.ItemCallback<FeatureModel>() {
         override fun areItemsTheSame(oldItem: FeatureModel, newItem: FeatureModel): Boolean {
-            return oldItem.packageName == newItem.packageName
+            return oldItem.name == newItem.name
         }
 
         override fun areContentsTheSame(oldItem: FeatureModel, newItem: FeatureModel): Boolean {
@@ -36,7 +36,7 @@ class FeatureAdapter(
         RecyclerView.ViewHolder(binding.root) {
         fun bindView(item: FeatureModel) {
             binding.imgIcon.setImageResource(item.icon)
-            binding.tvTitle.text = item.name
+            binding.tvTitle.setText(item.name)
             binding.ctlContainer.isSelected = item.isSelected
             itemView.setOnClickListener {
                 item.isSelected = !item.isSelected

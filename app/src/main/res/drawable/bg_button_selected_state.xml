@@ -11,9 +11,9 @@
             <corners android:radius="100dp" />
             <gradient
                 android:angle="270"
-                android:centerColor="#2F54EB"
-                android:endColor="#597EF7"
-                android:startColor="#1D39C4" />
+                android:centerColor="#079759"
+                android:endColor="#0AA865"
+                android:startColor="#006F46" />
         </shape>
     </item>
 </selector>
