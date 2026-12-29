@@ -4,6 +4,8 @@ import com.ag.sampleadsfirstflow.remoteconfig.BaseRemoteConfiguration
 import com.ag.sampleadsfirstflow.remoteconfig.model.language.LanguageLoading
 import com.ag.sampleadsfirstflow.remoteconfig.model.native_full.NativeFullConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.ag.sampleadsfirstflow.remoteconfig.model.RatingConfig
+import com.ag.sampleadsfirstflow.remoteconfig.model.emoji.EmojiAssetConfig
 import com.google.gson.Gson
 
 class RemoteLogicConfiguration private constructor() : BaseRemoteConfiguration() {
@@ -28,6 +30,8 @@ class RemoteLogicConfiguration private constructor() : BaseRemoteConfiguration()
         remoteConfig.saveToLocal(ReopenWelcome)
         remoteConfig.saveToLocal(LanguageDownLoadingConfig)
         remoteConfig.saveToLocal(FlowAppLanguage)
+        remoteConfig.saveToLocal(EmojiAssets)
+        remoteConfig.saveToLocal(Rating)
     }
 
 
@@ -105,6 +109,22 @@ class RemoteLogicConfiguration private constructor() : BaseRemoteConfiguration()
 
     val nativeFullOnb2Config: NativeFullConfig
         get() = gson.fromJsonConfig(NativeFullOnb2Config, NativeFullConfig.defaultFull2())
+
+    private data object EmojiAssets : RemoteKeys.StringKey(
+        "emoji_assets_config",
+        Gson().toJson(EmojiAssetConfig.default())
+    )
+
+    private data object Rating : RemoteKeys.StringKey(
+        "display_rating",
+        Gson().toJson(RatingConfig.defaultRateConfig)
+    )
+
+    val emojiAssetConfig: EmojiAssetConfig
+        get() = gson.fromJsonConfig(EmojiAssets, EmojiAssetConfig.default())
+
+    val ratingConfig: RatingConfig
+        get() = gson.fromJsonConfig(Rating, RatingConfig.defaultRateConfig)
 
     companion object {
         private const val PREFS_NAME = "remote_config_logic_prefs"

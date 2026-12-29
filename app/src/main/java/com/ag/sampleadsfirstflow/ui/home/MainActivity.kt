@@ -8,49 +8,33 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.View
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.ads.control.admob.AppOpenManager
-import com.ag.sampleadsfirstflow.R
-import com.ag.sampleadsfirstflow.ads.banner.BannerAdWrapper
-import com.ag.sampleadsfirstflow.ads.banner.BannerPlacement
-import com.ag.sampleadsfirstflow.ads.interstitial.InterstitialAdManager
-import com.ag.sampleadsfirstflow.ads.native.NativeAdsWrapper
-import com.ag.sampleadsfirstflow.ads.native.NativePlacement
-import com.ag.sampleadsfirstflow.ads.reward.RewardAdManager
 import com.ag.sampleadsfirstflow.base.BaseActivity
 import com.ag.sampleadsfirstflow.databinding.ActivityMainBinding
 import com.ag.sampleadsfirstflow.remoteconfig.analytics.Analytics
 import com.ag.sampleadsfirstflow.remoteconfig.remoteAds
 import com.az.inappupdate.AppUpdate
+import com.ag.sampleadsfirstflow.utils.permission.AccessibilityPermissionManager
 import com.az.inappupdate.AppUpdateManager
+import org.koin.android.ext.android.inject
 
 class MainActivity : BaseActivity<ActivityMainBinding>() {
     private var isCheckedUpdate = false
+    private var askNotification by mutableStateOf(false)
     private val notificationLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { isGranted: Boolean -> }
 
-    private val bannerAdsWrapper by lazy {
-        BannerAdWrapper(
-            activity = this,
-            config = BannerPlacement.BANNER_ALL,
-            lifecycleOwner = this,
-            adContainer = { binding.flBanner }
-        )
-    }
-
-    private val nativeAdsWrapper by lazy {
-        NativeAdsWrapper(
-            activity = this,
-            config = NativePlacement.HOME,
-            lifecycleOwner = this,
-            adContainer = { binding.flNativeAd },
-            shimmerView = { binding.shimmerAd.shimmerContainerNative }
-        )
-    }
+    private val permissionManager: AccessibilityPermissionManager by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,55 +47,50 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         return ActivityMainBinding.inflate(layoutInflater)
     }
 
+    /** Màn Compose tự chừa chỗ cho status bar nên chỉ đệm các cạnh còn lại. */
     override fun updateUI(savedInstanceState: Bundle?) {
-        checkUpdate()
-        binding.btnNextScreen.setOnClickListener {
-            InterstitialAdManager.showInterAll(this) {
-                Toast.makeText(this, "Next Screen", Toast.LENGTH_SHORT).show()
-            }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            view.setPadding(bars.left, 0, bars.right, bars.bottom)
+            insets
         }
-        binding.btnReward.setOnClickListener {
-            RewardAdManager.showRewardAll(
-                activity = this,
-                onNextAction = {
-                    Toast.makeText(this, "You have received the reward.", Toast.LENGTH_SHORT).show()
+        binding.composeView.setContent {
+            MainApp(
+                askNotification = askNotification,
+                onNotificationResult = { accepted ->
+                    askNotification = false
+                    if (accepted) launchNotificationPermission()
                 },
-                onAdNotReady = {
-                    Toast.makeText(this, "Ad Not Ready, please wait ad loading", Toast.LENGTH_SHORT).show()
-                    RewardAdManager.loadRewardAll(this)
-                }
             )
         }
+        checkUpdate()
+        // Recreate (đổi ngôn ngữ, xoay màn) thì không hỏi lại.
+        if (savedInstanceState == null) requestNotificationPermission()
+    }
 
-        requestNotificationPermission()
+    /** Status bar thật vẫn hiện: status bar giả vẽ đè lên nó, và tắt đi thì user vẫn xem được giờ, pin. */
+    override fun applySystemBars() {
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            isAppearanceLightStatusBars = true
+            show(WindowInsetsCompat.Type.statusBars())
+            hide(WindowInsetsCompat.Type.navigationBars())
+        }
+    }
+
+    /** Lần đầu hỏi thẳng bằng dialog hệ thống; đã từ chối một lần thì giải thích trước. */
+    @SuppressLint("InlinedApi")
+    private fun requestNotificationPermission() {
+        if (isNotificationGranted()) return
+        if (shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) askNotification = true
+        else launchNotificationPermission()
     }
 
     @SuppressLint("InlinedApi")
-    private fun requestNotificationPermission() {
-        if (!isNotificationGranted()) {
-            AppOpenManager.getInstance().disableAdResumeByClickAction()
-            notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
+    private fun launchNotificationPermission() {
+        AppOpenManager.getInstance().disableAdResumeByClickAction()
+        notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
-
-    override fun loadAd() {
-        super.loadAd()
-        InterstitialAdManager.loadInterAll(this)
-        RewardAdManager.loadRewardAll(this)
-        bannerAdsWrapper.setupBannerAd("banner_home")
-        bannerAdsWrapper.setAutoReload(
-            enabled = true,
-            intervalSeconds = 5000
-        )
-        bannerAdsWrapper.requestAds()
-
-        nativeAdsWrapper.setupNativeAd("native_home") {
-            findViewById<View>(R.id.ctlRoot).setBackgroundResource(R.drawable.bg_native_ads)
-            findViewById<View>(R.id.ad_call_to_action).setBackgroundResource(R.drawable.bg_button_gradient)
-        }
-        nativeAdsWrapper.requestAds()
-    }
-
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -152,6 +131,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
 
     override fun onResume() {
         super.onResume()
+        permissionManager.refresh()
         AppUpdateManager.getInstance(this).checkNewAppVersionState(this)
     }
 

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bảng màu icon trên status bar; thứ tự = index đã lưu (0 đen, 1 trắng). -->
+    <array name="icon_colors">
+        <item>#FF261A33</item>
+        <item>#FFFFFFFF</item>
+        <item>#FF1677FF</item>
+        <item>#FF52C41A</item>
+        <item>#FFFFC233</item>
+        <item>#FFFA8C16</item>
+        <item>#FFF5222D</item>
+        <item>#FFEB2F96</item>
+        <item>#FF722ED1</item>
+    </array>
+</resources>

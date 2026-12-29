@@ -15,6 +15,8 @@ class PreferenceHelper(private val sharePref: SharedPreferences) {
 
     var isFinishFirstFlow by BooleanPreference("finish_first_flow", false)
     var languageSelected by StringPreference("language_selected", "en")
+    var isRated by BooleanPreference("is_rated", false)
+    var isCoachMarkShown by BooleanPreference("is_coach_mark_shown", false)
     var countSessionApp by IntPreference("count_session_app", 0)
 
     fun isUfo(): Boolean {

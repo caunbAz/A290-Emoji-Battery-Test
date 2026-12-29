@@ -42,8 +42,8 @@
     <string name="applying_language">Applying language…</string>
     <string name="changes_applied">Changes applied!</string>
     <string name="loading_ads">Loading ads...</string>
-    <string name="no_internet">No internet connection</string>
-    <string name="no_internet_message">Please check your network and try again.</string>
+    <string name="no_internet">No Internet</string>
+    <string name="no_internet_message">Please check your network settings and try again.</string>
     <string name="go_to_settings">Go to Settings</string>
 
     <string name="system_default_language">System Default Language</string>

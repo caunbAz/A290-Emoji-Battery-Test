@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
@@ -28,6 +29,10 @@ object RemoteInitializer {
     /** true once the FIRST fetch has completed (whether it succeeded or failed). */
     private val _isReady = MutableStateFlow(false)
     val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
+
+    /** Tăng sau mỗi lần ghi giá trị remote xuống bộ nhớ máy; nơi cần đọc lại config thì collect. */
+    private val _syncVersion = MutableStateFlow(0)
+    val syncVersion: StateFlow<Int> = _syncVersion.asStateFlow()
 
     private var isFetchStarted = false
 
@@ -55,6 +60,7 @@ object RemoteInitializer {
             RemoteAdsConfiguration.getInstance(),
             RemoteLogicConfiguration.getInstance(),
         ).forEach { it.sync(remoteConfig) }
+        _syncVersion.update { it + 1 }
     }
 
     /**
