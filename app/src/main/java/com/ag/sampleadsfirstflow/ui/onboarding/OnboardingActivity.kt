@@ -109,6 +109,8 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
 
     override fun updateUI(savedInstanceState: Bundle?) {
         binding.tvNext.setOnClickListener { nextPage() }
+        // spaceArt sets the artwork's design ratio and does not depend on the ad container, so hiding
+        // the ad keeps the full artwork. Only on short screens does the text move up and trim it.
         binding.llContent.addOnLayoutChangeListener { _, _, top, _, _, _, _, _, _ ->
             lookViewModel.onArtHeightChanged(top - binding.viewPager.top)
         }

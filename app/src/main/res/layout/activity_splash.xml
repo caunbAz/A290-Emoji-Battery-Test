@@ -35,6 +35,7 @@
         app:layout_constraintTop_toBottomOf="@id/imgIconApp" />
 
     <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvAdsNotice"
         style="@style/Text_500"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

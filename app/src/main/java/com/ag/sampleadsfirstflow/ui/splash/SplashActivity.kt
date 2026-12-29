@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -96,6 +97,7 @@ class  SplashActivity : BaseActivity<ActivitySplashBinding>(), AdSplashCompleteL
     override fun updateUI(savedInstanceState: Bundle?) {
         isSessionCounted = savedInstanceState?.getBoolean(STATE_SESSION_COUNTED) == true
         val isAfterReconnect = savedInstanceState?.getBoolean(STATE_AFTER_RECONNECT) == true
+        binding.tvAdsNotice.isVisible = RemoteAdsConfiguration.IS_ADS_ON
         AdSplashManager.instance.reset()
         splashJob = lifecycleScope.launch {
             if (!hasInternetAccess()) {
