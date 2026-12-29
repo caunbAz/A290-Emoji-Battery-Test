@@ -1,0 +1,147 @@
+package com.ag.sampleadsfirstflow.ui.onboarding
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
+import com.ads.control.admob.AppOpenManager
+import com.ag.sampleadsfirstflow.R
+import com.ag.sampleadsfirstflow.ads.native.NativeAdsWrapper
+import com.ag.sampleadsfirstflow.ads.native.NativePlacement
+
+import com.ag.sampleadsfirstflow.base.BaseFragment
+import com.ag.sampleadsfirstflow.databinding.FragmentOnboardingFullBinding
+import com.ag.sampleadsfirstflow.remoteconfig.remoteLogic
+import com.ag.sampleadsfirstflow.utils.extensions.hideSystemBar
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
+
+class OnboardingFullFragment : BaseFragment<FragmentOnboardingFullBinding>() {
+    companion object {
+        private const val ARG_POSITION = "ARG_POSITION"
+
+        fun newInstance(position: Int): OnboardingFullFragment {
+            val fragment = OnboardingFullFragment()
+            fragment.arguments = bundleOf(ARG_POSITION to position)
+            return fragment
+        }
+    }
+
+    private var job: Job? = null
+    private var isAdImpression: Boolean = false
+    private var isAdFailed: Boolean = false
+    private val viewModel: OnboardingViewModel by inject()
+
+    private val position by lazy {
+        runCatching { arguments?.getInt(ARG_POSITION) }.getOrNull() ?: 0
+    }
+
+    private val nativeFullConfig by lazy {
+        if (position == 0) remoteLogic.nativeFullOnb1Config
+        else remoteLogic.nativeFullOnb2Config
+    }
+
+    private var nativeAdsWrapper: NativeAdsWrapper? = null
+
+    private fun getNativeAdsWrapper(): NativeAdsWrapper? {
+        return (activity as? AppCompatActivity)?.let {
+            NativeAdsWrapper(
+                activity = it,
+                config = if (position == 0) NativePlacement.ONBOARDING_FULL_1 else NativePlacement.ONBOARDING_FULL_2,
+                lifecycleOwner = this,
+                adContainer = { binding.flNativeAd },
+                shimmerView = { binding.shimmerNativeAd.shimmerContainerNative }
+            )
+        }
+    }
+
+    override fun inflateBinding(inflater: LayoutInflater): FragmentOnboardingFullBinding {
+        return FragmentOnboardingFullBinding.inflate(inflater)
+    }
+
+    override fun isDisplayCutout(): Boolean = true
+
+    override fun updateUI(view: View, savedInstanceState: Bundle?) {
+        viewModel.trackScreenView(
+            isFullScreen = true,
+            position = position
+        )
+        if (nativeAdsWrapper == null) nativeAdsWrapper = getNativeAdsWrapper()
+        nativeAdsWrapper?.run {
+            setupNativeAd("native_full_$position")
+            registerAdCallbacks(
+                onImpression = {
+                    isAdImpression = true
+                    initListener()
+                },
+                onFailed = {
+                    if (!isAdImpression) {
+                        isAdFailed = true
+                        nextPage()
+                    }
+                },
+            )
+            requestAds()
+        }
+    }
+
+    override fun initListener() {
+        super.initListener()
+        runCatching {
+            val btnSkip = binding.flNativeAd.findViewById<View>(R.id.tvSkip)
+            btnSkip.postDelayed({
+                btnSkip.isVisible = nativeFullConfig.isShowClose
+            }, nativeFullConfig.delayShowClose)
+            btnSkip?.setOnClickListener { nextPage() }
+
+            binding.flNativeAd.findViewById<View>(R.id.btnNext)?.let {
+                it.setOnClickListener { nextPage() }
+            }
+        }
+    }
+
+    private fun nextPage() {
+        (activity as? OnboardingActivity)?.handleNextPageForOnboardingFull()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        AppOpenManager.getInstance().disableAppResume()
+        activity?.window?.hideSystemBar()
+        if (!viewModel.isFirstAutoSkip) {
+            viewModel.isFirstAutoSkip = true
+            countDownSkip()
+        }
+        (activity as? OnboardingActivity)?.isInOnboardingFull = true
+        if (isAdFailed && !isAdImpression) {
+            nextPage()
+        }
+    }
+
+    private fun countDownSkip() {
+        job?.cancel()
+        val timeDelay = nativeFullConfig.timeDelaySkip
+        job = lifecycleScope.launch(Dispatchers.Main) {
+            (activity as? OnboardingActivity)?.delayWhileOnline(timeDelay)
+            if (isActive) {
+                nextPage()
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        job?.cancel()
+    }
+
+    override fun onDestroyView() {
+        nativeAdsWrapper = null
+        super.onDestroyView()
+    }
+}

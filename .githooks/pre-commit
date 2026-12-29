@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+
+export CI_CHECKER_MODE="pre-commit"
+
+"$ROOT_DIR/ci/checker.sh"

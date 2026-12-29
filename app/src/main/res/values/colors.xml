@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="white_24">#3DFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="primary">#2F54EB</color>
+    <color name="text_secondary">#993C3C43</color>
+    <color name="background_secondary">#F2F2F7</color>
+    <color name="color_E5E6EB">#E5E6EB</color>
+    <color name="color_1D2129">#1D2129</color>
+    <color name="color_86909C">#86909C</color>
+    <color name="color_F2F2F7">#F2F2F7</color>
+    <color name="color_A9AEB8">#A9AEB8</color>
+    <color name="color_C6C6C8">#C6C6C8</color>
+    <color name="color_indicator_default">#BDA2EE</color>
+    <color name="color_indicator_active">#5E1CE2</color>
+
+    <color name="az_color_text_headline_native_ad_high">#1D2129</color>
+    <color name="az_color_text_body_native_ad_high">#86909C</color>
+    <color name="az_color_text_cta_native_ad_high">#FFFFFF</color>
+
+    <color name="az_color_text_headline_native_ad_normal">#1D2129</color>
+    <color name="az_color_text_body_native_ad_normal">#86909C</color>
+    <color name="az_color_text_cta_native_ad_normal">#FFFFFF</color>
+
+    <color name="az_color_text_headline_native_ad_low">#1D2129</color>
+    <color name="az_color_text_body_native_ad_low">#86909C</color>
+    <color name="az_color_text_cta_native_ad_low">#165DFF</color>
+
+    <color name="az_color_bg_native_full">#FFFFFF</color>
+
+    <color name="azt">#165DFF</color>
+    <color name="color_ad_body">#86909C</color>
+    <color name="color_ad_headline">#FFFFFF</color>
+    <color name="color_text_ad_call_action">#000000</color>
+
+</resources>

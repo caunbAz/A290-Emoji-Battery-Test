@@ -1,0 +1,56 @@
+<resources>
+    <string name="app_name" translatable="false">Sample Ads First Flow</string>
+    <string name="fb_app_id" translatable="false">1111111111</string>
+    <string name="fb_client_token" translatable="false">2222222222222222222222</string>
+
+    <string name="allow">Allow</string>
+    <string name="accept">Accept</string>
+    <string name="notification_permission">Notification Permission</string>
+    <string name="to_send_noti">to send you notifications</string>
+
+    <!-- HeadUp Notification - FAKE DATA, NEED TO CHANGE LATER -->
+    <string name="header_noty_home">Fake Data, need to change later</string>
+    <string name="des_noty_home">Fake Data, need to change later</string>
+    <string name="header_noty_out_app">Fake Data, need to change later</string>
+    <string name="des_noty_out_app">Fake Data, need to change later</string>
+
+    <!-- Lockscreen Reminders - FAKE DATA, NEED TO CHANGE LATER -->
+    <string name="lockscreen_reminder_1_title">Fake Data, need to change later</string>
+    <string name="lockscreen_reminder_cta_1">Fake Data, need to change later</string>
+    <string name="lockscreen_reminder_2_title">Fake Data, need to change later</string>
+    <string name="lockscreen_reminder_cta_2">Fake Data, need to change later</string>
+    <string name="lockscreen_reminder_3_title">Fake Data, need to change later</string>
+    <string name="lockscreen_reminder_cta_3">Fake Data, need to change later</string>
+    <string name="lockscreen_reminder_4_title">Fake Data, need to change later</string>
+    <string name="lockscreen_reminder_cta_4">Fake Data, need to change later</string>
+    <string name="lockscreen_reminder_5_title">Fake Data, need to change later</string>
+    <string name="lockscreen_reminder_cta_5">Fake Data, need to change later</string>
+
+    <string name="this_action_may_contain_advertising">This action may contain advertising</string>
+    <string name="skip">Skip</string>
+    <string name="language">Language</string>
+    <string name="next">Next</string>
+    <string name="auto_select_in">Auto select in %1$s s</string>
+    <string name="get_started">Get Started</string>
+    <string name="swipe_to_next">Swipe to Next</string>
+    <string name="title_onboarding_1">Fast Scan and Recover Lost Data</string>
+    <string name="title_onboarding_2">Safely Recover Lost Photos, Videos, Audios and more</string>
+    <string name="title_onboarding_3">Recover Deleted Messages Instantly</string>
+    <string name="title_onboarding_4">Simply enable notification access, and %s does the rest!</string>
+    <string name="feature_that_fits_your_needs">Feature that fits your needs</string>
+    <string name="loading_language_data">Loading language data....</string>
+    <string name="applying_language">Applying language…</string>
+    <string name="changes_applied">Changes applied!</string>
+    <string name="loading_ads">Loading ads...</string>
+    <string name="no_internet">No internet connection</string>
+    <string name="no_internet_message">Please check your network and try again.</string>
+    <string name="go_to_settings">Go to Settings</string>
+
+    <string name="system_default_language">System Default Language</string>
+    <string name="downloading_language">Downloading language...</string>
+    <string name="personalizing_your_experience_to_match_your_world">Personalizing your experience to match your world.</string>
+    <string name="all_language">All Languages</string>
+    <string name="defaults">All Languages</string>
+
+
+</resources>
